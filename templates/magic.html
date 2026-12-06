@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квест матмеха | Magic</title>
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,600,800" rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        .card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 2;
+        }
+        .avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #20c997;
+            margin-bottom: 15px;
+        }
+        h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        p {
+            color: #aaa;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            margin-top: 25px;
+            min-height: 70px;
+        }
+        .btn {
+            padding: 12px 24px;
+            background-color: #20c997;
+            color: #000;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            outline: none;
+        }
+        .btn:hover, .btn:focus, .btn:active {
+            background-color: #20c997;
+            color: #000;
+        }
+        .btn-alt {
+            background-color: #fc3f1d;
+            color: #fff;
+        }
+        .btn-alt:hover, .btn-alt:focus, .btn-alt:active {
+            background-color: #fc3f1d;
+            color: #fff;
+        }
+        #webBtn {
+            position: relative;
+            transition: transform 0.08s ease-out;
+            z-index: 10;
+        }
+        .img-preview {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            max-height: 220px;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 2px solid #555;
+            margin: 0 auto 15px auto;
+            display: block;
+        }
+        /* Стиль для коробочки-таблички капчи */
+        .captcha-box {
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: left;
+        }
+        .captcha-subtitle {
+            color: #888;
+            font-size: 13px;
+            font-style: italic;
+            margin-top: 10px;
+            text-align: center;
+        }
+        /* Лямбда-выражение без скроллов */
+        .lambda-box {
+            background: #000;
+            color: #ff3333;
+            font-family: monospace;
+            font-weight: 700;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            text-align: left;
+            margin-bottom: 15px;
+            border: 1px solid #550000;
+            word-break: break-all;
+            letter-spacing: 0.3px;
+            line-height: 1.3;
+        }
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #555;
+            background: #111;
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .emoji-btn {
+            font-size: 40px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .emoji-btn:hover {
+            transform: scale(1.2);
+        }
+        .timer-text {
+            color: #fc3f1d;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .terminal-box {
+            background: #000;
+            color: #00ff66;
+            font-family: monospace;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 13px;
+            height: 130px;
+            overflow-y: hidden;
+            border: 1px solid #004411;
+            margin-bottom: 15px;
+        }
+        .back {
+            color: #666;
+            text-decoration: none;
+            margin-top: 15px;
+            display: inline-block;
+            font-size: 14px;
+        }
+        .back:hover {
+            color: #fff;
+        }
+        #media-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        #media-container video {
+            width: 100%;
+            max-width: 700px;
+            max-height: 75vh;
+            border-radius: 12px;
+            box-shadow: 0 0 40px rgba(32, 201, 151, 0.4);
+        }
+        .media-text {
+            color: #20c997;
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .f-video {
+            width: 100%;
+            max-width: 260px;
+            max-height: 180px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin: 10px auto;
+            display: block;
+            box-shadow: 0 0 15px rgba(252, 63, 29, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="questCard">
+        {% if user %}
+            {% if user.avatar %}
+                <img src="{{ user.avatar }}" alt="Аватар" class="avatar">
+            {% endif %}
+            <h2>Привет, {{ user.name }}!</h2>
+            <p>Система Яндекс ID подтвердила твою личность. Welcome to the club, buddy!</p>
+            <button class="btn" onclick="startQuest()">Начать квест</button>
+            <br>
+            <a class="btn btn-alt" style="margin-top: 15px; display:inline-block;" href="/logout">Выйти</a>
+        {% else %}
+            <h2>Секретный архив матмеха</h2>
+            <p>Чтобы получить доступ к секретным видеоматериалам, требуется авторизация через Яндекс ID.</p>
+            <a class="btn" href="/login">Войти через Яндекс ID</a>
+        {% endif %}
+        <br>
+        <a class="back" href="/">← На главную портфолио</a>
+    </div>
+
+    <!-- Модалка для рикролла -->
+    <div id="media-container">
+        <div class="media-text" id="mediaTitle">Спасибо за прохождение!</div>
+        <video id="mainVideo" controls>
+            <source src="{{ url_for('static', filename='assets/rick.mp4') }}" type="video/mp4">
+            Ваш браузер не поддерживает видео.
+        </video>
+        <!-- Кнопка теперь ведет напрямую на главную страницу / -->
+        <a href="/" class="btn btn-alt" style="margin-top: 20px; display: inline-block; text-decoration: none;">Вернуться в профиль</a>
+    </div>
+
+    <script>
+        const card = document.getElementById('questCard');
+        let timerInterval = null;
+        let hasFailedLambda = false; 
+        let escapeCount = 0;
+
+        function startQuest() {
+            escapeCount = 0;
+            if (!hasFailedLambda) {
+                card.innerHTML = `
+                    <h2>Что ты больше любишь: создавать веб-сайты или редуцировать лямбды?</h2>
+                    <div class="btn-group">
+                        <button class="btn" id="webBtn" onmousemove="escapeWebButton()">Создавать веб-сайты</button>
+                        <button class="btn btn-alt" onclick="chooseLambda()">Редуцировать лямбды</button>
+                    </div>
+                    <p style="font-size: 14px; color: #ffeb3b; margin-top: 20px; font-weight: bold; min-height: 20px;" id="hintText"></p>
+                `;
+            } else {
+                card.innerHTML = `
+                    <h2>Что ты больше любишь: создавать веб-сайты или редуцировать лямбды?</h2>
+                    <div class="btn-group">
+                        <button class="btn" onclick="chooseWeb()">Создавать веб-сайты</button>
+                        <button class="btn btn-alt" onclick="chooseLambdaAgain()">Всё равно редуцировать лямбды!!!</button>
+                    </div>
+                    <p style="font-size: 16px; color: #20c997; margin-top: 20px; font-weight: bold;">Теперь ты заслужил право выбора</p>
+                `;
+            }
+        }
+
+        function escapeWebButton() {
+            const btn = document.getElementById('webBtn');
+            const randomX = (Math.random() - 0.5) * 260;
+            const randomY = (Math.random() - 0.5) * 120;
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            
+            escapeCount++;
+            if (escapeCount === 1) {
+                btn.innerText = "Упс, мимо! 🏃‍♂️";
+            } else if (escapeCount === 3) {
+                btn.innerText = "Слишком медленно! 😎";
+            } else if (escapeCount === 5) {
+                btn.innerText = "Не поймаешь! ✨";
+            } else if (escapeCount >= 7) {
+                document.getElementById('hintText').innerText = "Какаду запрещает кликать в обход функциональщины.";
+            }
+        }
+
+        function chooseWeb() {
+            card.innerHTML = `
+                <img src="{{ url_for('static', filename='assets/thumbs_up.jpg') }}" alt="Красавчик" class="img-preview" onerror="this.style.display='none'">
+                <h2>Наш человек.</h2>
+                <p>Веб-разработка - выбор истинных инженеров.</p>
+                <button class="btn" onclick="showCaptchaStep()">Идём вперёд</button>
+            `;
+        }
+
+        function showCaptchaStep() {
+            card.innerHTML = `
+                <h2>Проверка на профпригодность (Веб-Капча)</h2>
+                
+                <div class="captcha-box">
+                    <p style="color: #fff; font-weight: bold; margin-bottom: 12px; text-align: center;">
+                        Какой CSS-свойство нужно применить, чтобы идеально отцентрировать любимый div?
+                    </p>
+                    <div class="btn-group" style="flex-direction: column; gap: 10px; margin-top: 0;">
+                        <button class="btn" onclick="alert('Неверно! Сайт развалился на мобилках.')" style="width: 100%;">Поставить position: absolute на каждый элемент</button>
+                        <button class="btn" onclick="startTerminalHack()" style="width: 100%;">Использовать flexbox для идеального выравнивания</button>
+                        <button class="btn" onclick="alert('Неверно! За такое на кафедре СП бьют палкой.')" style="width: 100%;">Задать ширину в пикселях для всех экранов</button>
+                    </div>
+                </div>
+
+                <div class="captcha-subtitle">
+                    Требуется пройти капчу в целях защиты от не шарящих в вебе функциональщиков.
+                </div>
+            `;
+        }
+
+        function startTerminalHack() {
+            card.innerHTML = `
+                <h2>Взламываем базу кафедры...</h2>
+                <div class="terminal-box" id="termOutput">
+                    [INIT] Подключение к серверам матмеха...<br>
+                </div>
+                <p id="hackStatus" style="font-size: 13px; color: #aaa;">Обход защиты ...</p>
+            `;
+
+            const logs = [
+                "[INFO] Сканирование репозиториев GitHub...",
+                "[WARN] Обнаружено наличие функциональщины в системе...",
+                "[BYPASS] Деактивация лямбда-исчисления...",
+                "[OK] Доступ к секретным архивам успешно получен!"
+            ];
+
+            let i = 0;
+            const term = document.getElementById('termOutput');
+            const status = document.getElementById('hackStatus');
+
+            const interval = setInterval(() => {
+                if (i < logs.length) {
+                    term.innerHTML += logs[i] + "<br>";
+                    term.scrollTop = term.scrollHeight;
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    status.innerText = "Взлом завершен! Подготовка к запуску...";
+                    setTimeout(startCountdownBeforeRickroll, 1500);
+                }
+            }, 1200);
+        }
+
+        function startCountdownBeforeRickroll() {
+            let count = 5;
+            card.innerHTML = `
+                <h2>Внимание! Архивы расшифрованы.</h2>
+                <p>Автозапуск секретных материалов матмеха через:</p>
+                <h1 style="color: #20c997; font-size: 50px; margin: 10px 0;" id="cdNumber">5</h1>
+            `;
+
+            const cdInterval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    document.getElementById('cdNumber').innerText = count;
+                } else {
+                    clearInterval(cdInterval);
+                    openRickroll();
+                }
+            }, 1000);
+        }
+
+        function openRickroll() {
+            startQuest();
+            const container = document.getElementById('media-container');
+            const video = document.getElementById('mainVideo');
+            
+            container.style.display = 'flex';
+            video.currentTime = 0;
+            video.play();
+        }
+
+        function chooseLambdaAgain() {
+            card.innerHTML = `
+                <img src="{{ url_for('static', filename='assets/kakadu_angry.jpg') }}" alt="Какаду не впечатлен" class="img-preview" onerror="this.src='{{ url_for('static', filename='assets/kakadu.jpg') }}'">
+                <h2>Хватит с тебя редукций</h2>
+                <p>Ты уже получил свою F. Иди веб-сайты делай.</p>
+                <button class="btn" onclick="startQuest()">Вернуться к выбору</button>
+            `;
+        }
+
+        function chooseLambda() {
+            card.innerHTML = `
+                <img src="{{ url_for('static', filename='assets/kakadu.jpg') }}" alt="Какаду" class="img-preview">
+                <h2>Какаду одобряет ваш выбор.</h2>
+                <button class="btn btn-alt" onclick="stepKakadu1()">Далее</button>
+            `;
+        }
+
+        function stepKakadu1() {
+            card.innerHTML = `
+                <img src="{{ url_for('static', filename='assets/kakadu.jpg') }}" alt="Какаду" class="img-preview">
+                <h2>Ну что, товарищ, поехали.</h2>
+                <button class="emoji-btn" onclick="stepKakadu2()">😰</button>
+            `;
+        }
+
+        function stepKakadu2() {
+            card.innerHTML = `
+                <img src="{{ url_for('static', filename='assets/kakadu.jpg') }}" alt="Какаду" class="img-preview">
+                <h2>Готов сдавать ФП?</h2>
+                <div class="btn-group" style="margin-top: 20px;">
+                    <button class="btn btn-alt" onclick="stepKakaduLambda()">Да</button>
+                    <button class="btn btn-alt" onclick="stepKakaduLambda()">Да</button>
+                </div>
+            `;
+        }
+
+        function stepKakaduLambda() {
+            card.innerHTML = `
+                <img src="{{ url_for('static', filename='assets/kakadu.jpg') }}" alt="Какаду" class="img-preview">
+                <h2>Ну тогда давай редуцировать!</h2>
+                <div class="lambda-box">
+                    (λm. λn. λf. λx. m f (n f x)) (λf. λx. f (f (f (f (f (f (f (f (f (f x)))))))))) (λg. λy. g (g (g (g (g (g (g (g (g (g (g (g y)))))))))))) (λa. λb. λc. a (b c)) (λp. λq. λr. p (q r)) (λu. λv. λw. u (v w)) (λs. λt. s (t s)) (λh. λi. λj. h (i (j h))) (λk. λl. λo. k (l (o k))) (λe. λr. λt. e (r t)) (λd. λq. λw. d (q w)) (λx. λy. λz. x (y z)) (λα. λβ. λγ. α (β γ)) (λδ. λε. λζ. δ (ε ζ)) (λη. λθ. λι. η (θ ι)) (λκ. λμ. λν. κ (μ ν)) (λξ. λο. λπ. ξ (ο π)) (λρ. λσ. λτ. ρ (σ τ)) (λυ. λφ. λχ. υ (φ χ)) (λψ. λω. λz. ψ (ω z)) (λz. z)
+                </div>
+                <div class="timer-text" id="timerDisplay">Требуется дать ответ через 10...</div>
+                <input type="text" id="userInput" placeholder="Введите ответ (если успеете)..." onkeydown="if(event.key === 'Enter') { clearInterval(timerInterval); showGradeFScreen(); }">
+                <br>
+                <button class="btn btn-alt" onclick="clearInterval(timerInterval); showGradeFScreen();">Отправить ответ</button>
+            `;
+
+            let timeLeft = 10;
+            const display = document.getElementById('timerDisplay');
+            
+            if (timerInterval) clearInterval(timerInterval);
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                if (timeLeft > 0) {
+                    display.innerText = `Требуется дать ответ через ${timeLeft}...`;
+                } else {
+                    clearInterval(timerInterval);
+                    showGradeFScreen();
+                }
+            }, 1000);
+        }
+
+        function showGradeFScreen() {
+            if (timerInterval) clearInterval(timerInterval);
+            hasFailedLambda = true;
+            
+            card.innerHTML = `
+                <h2 style="color: #fc3f1d; font-size: 22px; margin-bottom: 5px;">Оценка: F</h2>
+                <p style="margin-bottom: 12px; font-size: 16px; line-height: 1.4;">Тебе ещё рано сдавать ФП. Иди позанимайся чем-нибудь другим. Подумай над тем, что тебе больше нравится.</p>
+                <video class="f-video" autoplay loop muted playsinline>
+                    <source src="{{ url_for('static', filename='assets/F.mp4') }}" type="video/mp4">
+                    Ваш браузер не поддерживает видео.
+                </video>
+                <br>
+                <button class="btn" style="margin-top: 10px;" onclick="startQuest()">Подумать ещё раз, что нравится больше</button>
+            `;
+        }
+
+        // Функция closeMedia больше не нужна для JS-сброса карточки, 
+        // так как кнопка стала обычной ссылкой на главную страницу (href="/").
+    </script>
+</body>
+</html>

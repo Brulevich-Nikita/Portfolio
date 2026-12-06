@@ -6,14 +6,14 @@
         <meta name="description" content="" />
         <meta name="author" content="" />
         <title>Портфолио | Брулевич Никита</title>
-        <link rel="icon" type="image/x-icon" href="assets/miniphoto" />
+        <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/miniphoto') }}" />
         <!-- Font Awesome icons (free version)-->
         <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
         <!-- Google fonts-->
         <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet" />
         <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="css/styles.css" rel="stylesheet" />
+        <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet" />
     </head>
     <body id="page-top">
         <!-- Навигация-->
@@ -29,6 +29,7 @@
                         <li class="nav-item"><a class="nav-link" href="#about">Немного о себе</a></li>
                         <li class="nav-item"><a class="nav-link" href="#projects">Мои проекты</a></li>
                         <li class="nav-item"><a class="nav-link" href="#signup">Контакты</a></li>
+                        <li class="nav-item"><a class="nav-link text-warning" href="/magic">✨ Magic</a></li>
                     </ul>
                 </div>
             </div>
@@ -51,7 +52,7 @@
                 <div class="row gx-4 gx-lg-5 justify-content-center align-items-center">
                     <!-- Фото слева (4 колонки) -->
                      <div class="col-lg-4 mb-4 mb-lg-0 text-center">
-                        <img class="img-fluid rounded-circle" src="assets/img/my-photo.jpg" alt="Брулевич Никита" />
+                        <img class="img-fluid rounded-circle" src="{{ url_for('static', filename='assets/img/my-photo.jpg') }}" alt="Брулевич Никита" />
                     </div>
                     <!-- Текст справа (8 колонок) -->
                     <div class="col-lg-8 text-start">
@@ -74,7 +75,7 @@
             <div class="container px-4 px-lg-5">
                 <!-- Проект №1-->
                 <div class="row gx-0 mb-5 mb-lg-0 justify-content-center">
-                    <div class="col-lg-6"><img class="img-fluid" src="assets/img/kotlin.png" alt="Погодное приложение" style="filter: grayscale(80%) brightness(70%);" /></div>
+                    <div class="col-lg-6"><img class="img-fluid" src="{{ url_for('static', filename='assets/img/kotlin.png') }}" alt="Погодное приложение" style="filter: grayscale(80%) brightness(70%);" /></div>
                     <div class="col-lg-6">
                         <div class="bg-black text-center h-100 project">
                             <div class="d-flex h-100">
@@ -97,7 +98,7 @@
                 <!-- Проект №2-->
                 <div class="row gx-0 justify-content-center">
                     <div class="col-lg-6 p-0">
-                        <img class="w-100 h-100" src="assets/img/lamagraph.png" alt="Библиотека линейной алгебры" style="object-fit: cover; filter: grayscale(50%) brightness(70%);" />
+                        <img class="w-100 h-100" src="{{ url_for('static', filename='assets/img/lamagraph.png') }}" alt="Библиотека линейной алгебры" style="object-fit: cover; filter: grayscale(50%) brightness(70%);" />
                     </div>
                     <div class="col-lg-6 order-lg-first">
                         <div class="bg-black text-center h-100 project">
@@ -180,6 +181,6 @@
         <!-- Bootstrap core JS-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
+        <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
     </body>
 </html>
