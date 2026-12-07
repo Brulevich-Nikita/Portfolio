@@ -7,7 +7,12 @@ app.secret_key = os.urandom(24)
 
 CLIENT_ID = "67019e8f49fc49a6b71cda848ea097a2"
 CLIENT_SECRET = "8d88849ce8c74ecea4098b9f4a38ad82"
-REDIRECT_URI = "http://127.0.0.1:8080/callback"
+
+# Автоматический выбор Redirect URI в зависимости от того, где запущен проект
+if "RENDER" in os.environ:
+    REDIRECT_URI = "https://portfolio-rryb.onrender.com/callback"
+else:
+    REDIRECT_URI = "http://127.0.0.1:8080/callback"
 
 
 @app.route("/")
@@ -43,6 +48,7 @@ def callback():
             "code": code,
             "client_id": CLIENT_ID,
             "client_secret": CLIENT_SECRET,
+            "redirect_uri": REDIRECT_URI,
         },
     ).json()
 
